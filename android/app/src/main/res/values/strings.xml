@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">投屏发送端</string>
+    <string name="label_host">接收端地址</string>
+    <string name="label_port">端口</string>
+    <string name="hint_host">例如 192.168.1.100</string>
+    <string name="btn_start">开始投屏</string>
+    <string name="btn_stop">停止投屏</string>
+    <string name="status_idle">未连接</string>
+    <string name="status_connecting">连接中…</string>
+    <string name="status_casting">投屏中</string>
+    <string name="status_error">出错</string>
+    <string name="notif_channel_name">投屏中</string>
+    <string name="notif_title">正在投屏</string>
+    <string name="notif_text">屏幕内容正在发送到电脑</string>
+
+    <string name="help_title">使用说明</string>
+    <string name="help_body">1. 在电脑上启动接收端程序，记下它显示的地址和端口\n2. 在上面填入该地址与端口\n3. 点「开始投屏」，在弹出的系统对话框里允许录屏\n4. 保持本应用在前台服务中运行，切到别的应用不影响投屏\n\n注意：安卓系统每次开始投屏都会重新询问一次授权，这是系统限制，无法绕过。</string>
+</resources>

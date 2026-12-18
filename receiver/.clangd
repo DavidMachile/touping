@@ -1,0 +1,3 @@
+CompilationDatabase: build
+Add:
+  - -I/opt/homebrew/include

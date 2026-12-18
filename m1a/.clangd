@@ -1,0 +1,6 @@
+CompileFlags:
+  # 让 clangd 复用 CMake 生成的编译数据库，
+  # 否则 Qt 和 FFmpeg 的头文件路径解析不了，满屏假报错。
+  CompilationDatabase: build
+  Add:
+    - -I/opt/homebrew/include

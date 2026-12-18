@@ -1,0 +1,27 @@
+# macOS
+.DS_Store
+
+# Build outputs / caches
+build/
+*/build/
+**/build/
+android/.gradle/
+android/local.properties
+DerivedData/
+*.xcuserstate
+xcuserdata/
+**/xcuserdata/
+
+# Generated test asset (build scripts regenerate it)
+m1a/assets/*.mp4
+*.h264
+
+# Local tooling
+.claude/
+
+# Packaging artifacts (source-only repo; binaries go to Releases)
+dist/*
+!dist/README.md
+
+# Abandoned exploration code
+_abandoned/

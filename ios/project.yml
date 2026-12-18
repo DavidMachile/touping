@@ -1,0 +1,64 @@
+# XcodeGen 配置。用 `xcodegen generate` 生成 TouPing.xcodeproj。
+#
+# 为什么不直接提供 .xcodeproj：project.pbxproj 是机器生成的格式，
+# 手写极易出错，而且每次改文件结构都要重新对一遍 UUID。
+# 用 XcodeGen 的话，工程结构就是这个可读的 YAML，改起来一目了然。
+
+name: TouPing
+
+options:
+  bundleIdPrefix: com.touping
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    # 签名交给 Xcode 自动管理。在 Xcode 里选择你自己的 Team（或在这里填 DEVELOPMENT_TEAM）。
+    CODE_SIGN_STYLE: Automatic
+    TARGETED_DEVICE_FAMILY: "1,2"
+
+targets:
+
+  # ── 容器 App：界面 + 配置 ──────────────────────────────────────
+  TouPing:
+    type: application
+    platform: iOS
+    sources:
+      - path: TouPing
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.touping.sender
+        INFOPLIST_FILE: TouPing/Info.plist
+        # 保持英文。界面上显示的中文名走 Info.plist 的 CFBundleDisplayName ——
+        # 把 PRODUCT_NAME 设成中文会让可执行文件名变成中文，签名和打包环节容易出怪问题。
+        PRODUCT_NAME: TouPing
+    dependencies:
+      - target: BroadcastExtension
+        embed: true
+    entitlements:
+      path: TouPing/TouPing.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.touping.sender
+
+  # ── 广播上传扩展：真正采集和发送的地方 ──────────────────────────
+  BroadcastExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: BroadcastExtension
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.touping.sender.broadcast
+        INFOPLIST_FILE: BroadcastExtension/Info.plist
+        # 扩展不能有 storyboard / 不能是独立 App
+        SKIP_INSTALL: YES
+    entitlements:
+      path: BroadcastExtension/BroadcastExtension.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.touping.sender

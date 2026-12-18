@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>zh_CN</string>
+	<key>CFBundleDisplayName</key>
+	<string>投屏</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>XPC!</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+
+	<!-- 扩展进程同样需要局域网权限。授权是否由容器 App 那边一并覆盖，
+	     是需要真机确认的点 —— 见 README「必须真机验证」第 1 条。 -->
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>需要访问本地网络，才能把屏幕画面发送到同一网络下的电脑。</string>
+
+	<!-- 自动发现接收端用的 Bonjour 服务类型。
+	     不声明的话 NWBrowser 会以 -65537（policy denied）失败，且没有任何提示。 -->
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_touping._tcp</string>
+	</array>
+
+	<key>NSExtension</key>
+	<dict>
+		<key>NSExtensionPointIdentifier</key>
+		<string>com.apple.broadcast-services-upload</string>
+		<!-- 必须写全 `模块名.类名`。只写 SampleHandler 会在启动广播时
+		     报「无法载入扩展」而没有任何更具体的信息。 -->
+		<key>NSExtensionPrincipalClass</key>
+		<string>$(PRODUCT_MODULE_NAME).SampleHandler</string>
+		<key>RPBroadcastProcessMode</key>
+		<string>RPBroadcastProcessModeSampleBuffer</string>
+	</dict>
+</dict>
+</plist>
